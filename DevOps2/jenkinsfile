@@ -7,7 +7,7 @@ pipeline {
     }
     environment {
         AWS_CREDENTIALS = credentials('aws-credentials')
-        AWS_ACCESS_KEY = '${AWS_CREDENTIALS_USR}'
+        AWS_ACCESS_KEY_ID = '${AWS_CREDENTIALS_USR}'
         AWS_SECRET_ACCESS_KEY = '${AWS_CREDENTIALS_PSW}'
     }
     stages {
