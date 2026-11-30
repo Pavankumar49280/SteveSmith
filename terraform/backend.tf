@@ -3,5 +3,6 @@ terraform {
       bucket = "pavan-devops-2027"
       key = "terraform/terraform.tfstate"
       region = "us-east-2"
+      use_lockfile = true
       }
    }
