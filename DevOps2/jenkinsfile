@@ -34,9 +34,22 @@ pipeline {
         stage("terraform plan") {
             steps {
                 dir ('DevOps2/terraform') {
-                    bat 'terraform plan -input=false out=tfplan'
+                    bat 'terraform plan -input=false -out=tfplan'
                 }
             }
         }
+	stage ("Manual Approval") {
+	    steps {
+		input message : Please review and give approval
+		ok: Approved
+		}
+	   }
+	stage ("Deploy") {
+	   steps {
+	       dir ("DevOps2/terraform") {
+	       bat 'terraform apply -input=false tfplan'
+	  }
+        }
+       }
     }
 }
