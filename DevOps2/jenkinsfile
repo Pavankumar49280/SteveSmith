@@ -8,7 +8,7 @@ pipeline {
     environment {
         AWS_CREDENTIALS = credentials('aws-credentials')
         AWS_ACCESS_KEY = '${AWS_CREDENTIALS_USR}'
-        AWS_SECRET_ACCESS_KEY = '${AWS_CREDENTIAL_PSW}'
+        AWS_SECRET_ACCESS_KEY = '${AWS_CREDENTIALS_PSW}'
     }
     stages {
         stage ("code") {
@@ -18,22 +18,22 @@ pipeline {
         }
         stage("terraform init") {
             steps {
-                dir 'terraform' {
+                dir ('DevOps2/terraform') {
                     bat 'terraform init -input=false'
                 }
             }
         }
         stage("terraform validate") {
             steps {
-                dir 'terraform' {
-                    bat 'terraform validate -input=false out=tfplan'
+                dir ('DevOps2/terraform') {
+                    bat 'terraform validate '
                 }
             }
         }
         stage("terraform plan") {
             steps {
-                dir("terraform") {
-                    bat "terraform plan"
+                dir ('DevOps2/terraform') {
+                    bat 'terraform plan -input=false out=tfplan'
                 }
             }
         }
