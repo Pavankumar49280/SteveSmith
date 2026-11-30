@@ -40,8 +40,8 @@ pipeline {
         }
 	stage ("Manual Approval") {
 	    steps {
-		input message : Please review and give approval
-		ok: Approved
+		input message : "Please review and give approval",
+		ok: "Approved"
 		}
 	   }
 	stage ("Deploy") {
