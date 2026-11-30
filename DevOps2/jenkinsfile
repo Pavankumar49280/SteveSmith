@@ -16,6 +16,19 @@ pipeline {
                 checkout scm
             }
         }
+	stage("Verify AWS Credentials") {
+    	   steps {
+               withCredentials([
+               usernamePassword(
+               credentialsId: 'aws-credentials',
+               usernameVariable: 'AWS_ACCESS_KEY_ID',
+               passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+            )
+        	]) {
+            bat 'aws sts get-caller-identity'
+        }
+    }
+}
         stage("terraform init") {
             steps {
                 dir ('DevOps2/terraform') {
