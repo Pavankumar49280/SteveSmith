@@ -27,3 +27,7 @@ terraform.rc
 # Sensitive key files
 *.pem
 *.key
+
+# Terraform saved plan files
+*.tfplan
+tfplan
